@@ -49,7 +49,7 @@ Without an override, the Python service reads `backend/data/recommendation-model
 
 ## Deployment Requirements
 
-- Serve `frontend/dist` as a single-page application with history fallback to `index.html`.
+- Serve `frontend/dist` as a single-page application with history fallback to `index.html`. On Vercel this is handled by `frontend/vercel.json`, which rewrites every path that is not a static file to `index.html`, so direct links and page refreshes on routes such as `/careers` work.
 - Keep Express and FastAPI behind HTTPS in production.
 - Set `FRONTEND_URL` to the deployed frontend origin so credentialed CORS requests succeed.
 - Set frontend API URLs before building, not only at runtime.
